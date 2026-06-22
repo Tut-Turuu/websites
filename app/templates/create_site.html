@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>{{ title }}</h1>
+        <a href="{{ url_for('sites.list') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="POST">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="address" name="address" value="{{ address }}" required>
+                            <div class="form-text">Unique URL or domain name</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="caption" class="form-label">Caption</label>
+                            <input type="text" class="form-control" id="caption" name="caption" value="{{ caption }}">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="creation_date" class="form-label">Creation Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="creation_date" name="creation_date" value="{{ creation_date }}" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="last_update_date" class="form-label">Last Update Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="last_update_date" name="last_update_date" value="{{ last_update_date }}" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="encoding_id" class="form-label">Encoding</label>
+                            <select class="form-select" id="encoding_id" name="encoding_id">
+                                <option value="">Select encoding...</option>
+                                {% for encoding in encodings %}
+                                    <option value="{{ encoding.id }}" {% if selected_encoding|string == encoding.id|string %}selected{% endif %}>
+                                        {{ encoding.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="country_id" class="form-label">Country</label>
+                            <select class="form-select" id="country_id" name="country_id">
+                                <option value="">Select country...</option>
+                                {% for country in countries %}
+                                    <option value="{{ country.id }}" {% if selected_country|string == country.id|string %}selected{% endif %}>
+                                        {{ country.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label for="followers" class="form-label">Followers</label>
+                            <input type="number" class="form-control" id="followers" name="followers" value="{{ followers }}" min="0">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <div class="form-check mt-4">
+                                <input type="checkbox" class="form-check-input" id="banners" name="banners" {% if banners %}checked{% endif %}>
+                                <label class="form-check-label" for="banners">Has Banners</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                <h5>Relationships</h5>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label for="content_types" class="form-label">Content Types</label>
+                            <select class="form-select" id="content_types" name="content_types" multiple size="4">
+                                {% for ct in content_types %}
+                                    <option value="{{ ct.id }}" {% if ct.id|string in selected_content_types %}selected{% endif %}>
+                                        {{ ct.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Hold Ctrl/Cmd to select multiple</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label for="languages" class="form-label">Languages</label>
+                            <select class="form-select" id="languages" name="languages" multiple size="4">
+                                {% for lang in languages %}
+                                    <option value="{{ lang.id }}" {% if lang.id|string in selected_languages %}selected{% endif %}>
+                                        {{ lang.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Hold Ctrl/Cmd to select multiple</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label for="owners" class="form-label">Owners</label>
+                            <select class="form-select" id="owners" name="owners" multiple size="4">
+                                {% for owner in owners %}
+                                    <option value="{{ owner.id }}" {% if owner.id|string in selected_owners %}selected{% endif %}>
+                                        {{ owner.last_name }} {{ owner.first_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Hold Ctrl/Cmd to select multiple</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Create
+                </button>
+                <a href="{{ url_for('sites.list') }}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

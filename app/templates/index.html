@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h1>Database Tables</h1>
+    <div class="list-group mt-4">
+        {% for table in tables %}
+            <a href="{{ url_for(table.endpoint) }}" class="list-group-item list-group-item-action">
+                {{ table.name }}
+            </a>
+        {% endfor %}
+    </div>
+{% endblock %} 
